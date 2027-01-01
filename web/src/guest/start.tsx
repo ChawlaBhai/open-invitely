@@ -111,7 +111,7 @@ function Guest() {
             look={k}
             seen={live.current.seen}
             send={(a) => live.current.send(a)}
-            cal={(id) => `/i/${live.current.link}/${id}.ics`}
+            cal={(id) => `/i/${encodeURIComponent(live.current.link)}/${encodeURIComponent(id)}.ics`}
             onLook={setLook}
           />
         </div>

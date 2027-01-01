@@ -130,11 +130,15 @@ export async function serve({
   ...more
 } = {}) {
   mkdirSync(data, { recursive: true })
-  const vite =
-    dev &&
-    (await (
-      await import('vite')
-    ).createServer({ configFile: join(ROOT, 'vite.config.ts'), server: { middlewareMode: true } }))
+  const s = createServer((q, a) => answer(q, a)),
+    vite =
+      dev &&
+      (await (
+        await import('vite')
+      ).createServer({
+        configFile: join(ROOT, 'vite.config.ts'),
+        server: { middlewareMode: true, hmr: { server: s } }, // live reload over the same port
+      }))
   if (!dev && !existsSync(join(dist, 'index.html'))) throw new Error('There is no built site yet. Run: npm run build')
   const assets = dev ? null : site(dist),
     shell = dev
@@ -153,7 +157,7 @@ export async function serve({
     log: quiet ? () => {} : (s) => console.log(new Date().toISOString().slice(11, 19), s),
     ...more,
   })
-  const s = createServer(async (q, a) => {
+  async function answer(q, a) {
     try {
       const behind = process.env.PUBLIC_URL, // a proxy in front speaks https, and only it knows who is asking
         origin = behind ? new URL(behind).origin : `http://${q.headers.host}`,
@@ -174,7 +178,7 @@ export async function serve({
       a.writeHead(e?.status ?? 500)
       a.end()
     }
-  })
+  }
   // what has run out is deleted at the start and once a day
   const clean = () => app.sweep().catch(() => console.error('The daily clean-up failed. It is tried again tomorrow.'))
   await clean()
