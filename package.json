@@ -1,0 +1,43 @@
+{
+  "name": "open-invitely",
+  "version": "1.0.0",
+  "description": "Animated web invitations for weddings and family functions. One private link for each family, replies that count themselves, and no guest phone number on the server.",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "npm run build && node server/start.mjs",
+    "dev": "node server/start.mjs --dev",
+    "build": "vite build",
+    "test": "node --test \"server/test/*.test.mjs\"",
+    "check": "tsc -p tsconfig.json",
+    "format": "prettier --write .",
+    "world:new": "node tools/new-world.mjs",
+    "world:check": "node tools/check-world.mjs",
+    "world:pictures": "node tools/previews.mjs",
+    "font": "node tools/font.mjs"
+  },
+  "dependencies": {
+    "lucide-react": "^1.17.0",
+    "qrcode.react": "^4.2.0",
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6",
+    "react-router-dom": "^7.16.0",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.0",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@types/three": "^0.180.0",
+    "@vitejs/plugin-react": "^6.0.1",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.6.2",
+    "tailwindcss": "^4.3.0",
+    "typescript": "~6.0.2",
+    "vite": "^8.0.12"
+  }
+}

@@ -1,0 +1,14 @@
+node_modules
+dist/
+
+# the database, the photos and the secret of this computer
+data/
+
+# screenshots made by tools/
+work/
+
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log
