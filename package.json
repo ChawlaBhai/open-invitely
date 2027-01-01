@@ -18,6 +18,7 @@
     "world:new": "node tools/new-world.mjs",
     "world:check": "node tools/check-world.mjs",
     "world:pictures": "node tools/previews.mjs",
+    "media": "node tools/media.mjs",
     "font": "node tools/font.mjs"
   },
   "dependencies": {
