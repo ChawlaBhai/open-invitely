@@ -1,0 +1,22 @@
+name: An idea
+description: A world, a function that is missing, a better way to do something
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: Who needs it, and for what?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you change?
+    validations:
+      required: true
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Help
+      options:
+        - label: I would like to build this myself

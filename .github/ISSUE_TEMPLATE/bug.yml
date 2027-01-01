@@ -1,0 +1,30 @@
+name: Something is broken
+description: The maker, a world, a link, a reply or a picture does not do what it should
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please use invented names in pictures, never a real guest list.
+        If somebody can see something they should not, report it in the Security tab instead.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to see it
+      placeholder: |
+        1. npm start
+        2. Open /create
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where
+      description: System, browser, Node version, the world, and the language (English or Hindi)
